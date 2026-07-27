@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gaetan Djambissie — Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F5F1;
+    --grid-line: rgba(20,26,38,0.06);
+    --ink:#141A26;
+    --ink-dim:#5B6472;
+    --surface:#FFFFFF;
+    --line:#D9D8D0;
+    --cobalt:#2F51E0;
+    --cobalt-dim: rgba(47,81,224,0.10);
+    --amber:#E0982E;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, var(--grid-line) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, var(--grid-line) 40px),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{ max-width:960px; margin:0 auto; padding:0 32px; position:relative; }
+
+  /* margin ticks - signature motif */
+  .wrap::before{
+    content:'';
+  }
+
+  a{ color:inherit; }
+
+  /* ---------- NAV ---------- */
+  header.top{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,245,241,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
+  .mark{
+    width:34px; height:34px; border:1.5px solid var(--ink); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:12px; font-weight:500;
+  }
+  nav{ display:flex; gap:30px; }
+  nav a{
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.02em;
+    text-decoration:none; color:var(--ink-dim); transition:color .2s;
+  }
+  nav a:hover{ color:var(--cobalt); }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:88px 0 60px; }
+  .hero-grid{ max-width:640px; }
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--cobalt); margin:0 0 22px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:24px; height:1px; background:var(--cobalt); }
+  h1{
+    font-family:var(--font-display); font-weight:700; font-size:clamp(2.6rem,5.5vw,4rem);
+    line-height:1.02; margin:0 0 18px; letter-spacing:-0.01em;
+  }
+  .role{
+    font-family:var(--font-mono); font-size:15px; color:var(--ink-dim); margin:0 0 26px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .role .dot{ width:6px; height:6px; border-radius:50%; background:var(--amber); display:inline-block; }
+  .hero-sub{ font-size:16px; line-height:1.7; color:var(--ink-dim); max-width:52ch; margin:0 0 34px; }
+  .hero-sub strong{ color:var(--cobalt); font-weight:600; }
+  .hero-links{ display:flex; gap:12px; flex-wrap:wrap; }
+  .pill{
+    font-family:var(--font-mono); font-size:12.5px; padding:11px 18px;
+    border:1.5px solid var(--ink); border-radius:2px; text-decoration:none;
+    transition:all .2s; letter-spacing:0.01em; display:inline-block;
+  }
+  .pill:hover{ background:var(--ink); color:var(--bg); }
+  .pill.solid{ background:var(--cobalt); color:#fff; border-color:var(--cobalt); }
+  .pill.solid:hover{ background:transparent; color:var(--cobalt); }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:70px 0; border-top:1px solid var(--line); }
+  .section-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:44px; }
+  .section-num{ font-family:var(--font-mono); font-size:12px; color:var(--amber); }
+  .section-head h2{ font-family:var(--font-display); font-weight:600; font-size:1.7rem; margin:0; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.4fr 1fr; gap:48px; }
+  .about-grid p{ font-size:15.5px; line-height:1.75; color:var(--ink-dim); margin:0 0 16px; }
+  .about-grid p strong{ color:var(--ink); font-weight:600; }
+  .facts{ display:flex; flex-direction:column; gap:18px; }
+  .fact{ border-left:2px solid var(--cobalt); padding-left:16px; }
+  .fact b{ font-family:var(--font-display); font-size:1.3rem; display:block; }
+  .fact span{ font-family:var(--font-mono); font-size:11.5px; color:var(--ink-dim); }
+
+  /* ---------- FORMATION (timeline) ---------- */
+  .timeline{ position:relative; padding-left:28px; border-left:1.5px solid var(--line); }
+  .tl-item{ position:relative; padding-bottom:36px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:''; position:absolute; left:-33.5px; top:4px; width:9px; height:9px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--cobalt);
+  }
+  .tl-year{ font-family:var(--font-mono); font-size:12px; color:var(--cobalt); margin-bottom:6px; display:block; }
+  .tl-item h3{ font-family:var(--font-display); font-size:1.15rem; margin:0 0 4px; font-weight:600; }
+  .tl-item p{ font-size:14px; color:var(--ink-dim); margin:0; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .skill-cell{ background:var(--surface); padding:26px 24px; }
+  .skill-cell h4{
+    font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--amber); margin:0 0 14px;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:7px; }
+  .chip{
+    font-family:var(--font-mono); font-size:12px; padding:5px 10px; border:1px solid var(--line);
+    border-radius:2px; color:var(--ink);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj{ border:1px solid var(--line); border-radius:4px; background:var(--surface); padding:32px; margin-bottom:20px; }
+  .proj-top{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:12px; }
+  .proj h3{ font-family:var(--font-display); font-size:1.4rem; margin:0; font-weight:600; }
+  .proj .badge{
+    font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--cobalt); border:1px solid var(--cobalt-dim); background:var(--cobalt-dim);
+    padding:4px 10px; border-radius:2px; white-space:nowrap;
+  }
+  .proj p.desc{ font-size:14.5px; line-height:1.7; color:var(--ink-dim); margin:0 0 16px; max-width:64ch; }
+  .proj p.desc strong{ color:var(--ink); font-weight:600; }
+  .proj p.proj-label{
+    font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--cobalt); margin:0 0 6px;
+  }
+  .proj code{ font-family:var(--font-mono); background:var(--cobalt-dim); padding:1px 5px; border-radius:2px; font-size:13px; }
+  .proj-stats{ display:flex; gap:30px; margin-bottom:20px; flex-wrap:wrap; }
+  .proj-stats .stat b{ font-family:var(--font-display); font-size:1.4rem; color:var(--amber); display:block; }
+  .proj-stats .stat span{ font-family:var(--font-mono); font-size:11px; color:var(--ink-dim); }
+  .proj-links a{
+    font-family:var(--font-mono); font-size:12.5px; text-decoration:none; color:var(--ink);
+    border-bottom:1.5px solid var(--ink); padding-bottom:2px; margin-right:24px; transition:color .2s, border-color .2s;
+  }
+  .proj-links a:hover{ color:var(--cobalt); border-color:var(--cobalt); }
+  .proj-note{ font-size:12.5px; color:var(--ink-dim); font-style:italic; margin-top:16px; max-width:58ch; line-height:1.6; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    background:var(--ink); color:var(--bg); border-radius:6px; padding:52px;
+    display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center;
+  }
+  .contact-box h2{ font-family:var(--font-display); font-size:2rem; margin:0 0 16px; font-weight:600; }
+  .contact-box p{ font-size:15px; line-height:1.7; color:rgba(245,245,241,0.65); margin:0; max-width:44ch; }
+  .contact-list{ display:flex; flex-direction:column; gap:14px; }
+  .contact-list a{
+    font-family:var(--font-mono); font-size:14px; text-decoration:none; color:var(--bg);
+    display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid rgba(245,245,241,0.15);
+    transition:color .2s;
+  }
+  .contact-list a:hover{ color:var(--amber); }
+  .contact-list span.k{ font-size:11px; color:rgba(245,245,241,0.4); width:64px; flex-shrink:0; }
+
+  footer{ padding:32px 0 48px; }
+  footer p{ font-family:var(--font-mono); font-size:11.5px; color:var(--ink-dim); text-align:center; margin:0; }
+
+  @media (max-width:760px){
+    .hero-grid, .about-grid, .contact-box{ grid-template-columns:1fr; }
+    .wrap{ padding:0 20px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topbar">
+    <div class="mark">GD</div>
+    <nav>
+      <a href="#about">À propos</a>
+      <a href="#experience">Expérience</a>
+      <a href="#formation">Formation</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Data Science · Cloud GCP</p>
+      <h1>Gaetan Djambissie</h1>
+      <p class="role"><span class="dot"></span>Data Scientist &amp; Data Analyst</p>
+      <p class="hero-sub">
+        Je transforme des données brutes en décisions. Spécialisé en <strong>Google Cloud Platform</strong>
+        (BigQuery, Vertex AI, Cloud Functions, Composer), j'applique statistiques, machine learning et
+        automatisation cloud à des problématiques concrètes d'entreprise — du modèle prédictif au
+        pipeline qui tourne tout seul chaque semaine.
+      </p>
+      <div class="hero-links">
+        <a class="pill solid" href="mailto:gaetan.djambissie@gmail.com">Me contacter</a>
+        <a class="pill" href="#projets">Voir mes projets</a>
+        <a class="pill" href="https://www.linkedin.com/in/gaetan-djambissie-nana/" target="_blank">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">01</span><h2>À propos</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>
+          Issu d'un Master Mathématiques, Statistiques et Data Science (Université d'Orléans), je conçois
+          des systèmes qui relient données brutes, modèles et décision métier sur <strong>Google Cloud
+          Platform</strong> — reporting financier, pipelines automatisés, architectures serverless.
+        </p>
+        <p>
+          Chez Carrefour, j'ai construit des pipelines de données et entraîné des modèles de machine
+          learning sur <strong>Vertex AI</strong>, orchestrés via <strong>Composer, Cloud Run et Cloud
+          Scheduler</strong>, avec une exploitation intensive de <strong>BigQuery</strong> pour l'analyse
+          à grande échelle — résultat : -70% de temps de production des rapports pour les équipes finance.
+        </p>
+        <p>
+          Ce qui m'intéresse : prendre un processus manuel et fastidieux, et le transformer en système
+          cloud qui tourne sans intervention — en gardant toujours un œil sur la rigueur statistique derrière.
+        </p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Google Cloud</b><span>BIGQUERY · VERTEX AI · COMPOSER · CLOUD RUN</span></div>
+        <div class="fact"><b>Carrefour</b><span>DATA SCIENTIST CLOUD &amp; BI · 2025</span></div>
+        <div class="fact"><b>Freelance</b><span>ARCHITECTURE SERVERLESS · DEPUIS 2025</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">02</span><h2>Expérience</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-year">Oct. 2025 — aujourd'hui · 10 mois</span>
+        <h3>Architecte Serverless — Workflow e-commerce &amp; Firebase</h3>
+        <p>
+          Freelance · Conception d'un workflow e-commerce complet sur architecture 100% serverless :
+          intégration React/Vite/Tailwind avec Firebase, base Firestore structurée, Cloud Functions 2nd
+          Gen pour automatiser le traitement des commandes, enrichissement dynamique depuis Firestore,
+          emails transactionnels (client + commerçant), secrets gérés via Firebase Secret Manager.
+        </p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">Mars 2025 — Sept. 2025 · 7 mois</span>
+        <h3>Data Scientist — Cloud &amp; BI</h3>
+        <p>
+          Carrefour, Mondeville · Stage · Pipelines de données automatisés en Python sur <strong
+          style="color:var(--ink);font-weight:600;">Google Cloud Platform</strong> avec les API Google,
+          entraînement et déploiement de modèles ML sur Vertex AI, analyse à grande échelle sur BigQuery,
+          orchestration via Composer / Cloud Run / Cloud Scheduler, dashboards Looker Studio pour
+          l'équipe finance. Résultat : -70% de temps de production des rapports.
+        </p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">Juin 2024 — Sept. 2024 · 4 mois</span>
+        <h3>Data Analyst</h3>
+        <p>
+          Eureden, Orléans · Stage · Nettoyage et fiabilisation de données de traçabilité (AS400 + Excel),
+          détection d'anomalies, règles de contrôle qualité, tableaux de bord de suivi de fiabilité.
+        </p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">Juin 2023 — Sept. 2023 · 4 mois</span>
+        <h3>Data Analyst</h3>
+        <p>Eureden, Orléans · Stage · Gestion des données et administration AS400.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">03</span><h2>Formation</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-year">2023 — 2025</span>
+        <h3>Master Mathématiques, Statistiques et Data Science</h3>
+        <p>Université d'Orléans</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2020 — 2023</span>
+        <h3>Licence Mathématiques Appliquées et Statistiques</h3>
+        <p>Université de Picardie Jules Verne</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">04</span><h2>Compétences</h2></div>
+    <div class="skill-grid">
+      <div class="skill-cell">
+        <h4>Programmation</h4>
+        <div class="chip-row"><span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span></div>
+      </div>
+      <div class="skill-cell">
+        <h4>Visualisation</h4>
+        <div class="chip-row"><span class="chip">Power BI</span><span class="chip">Looker Studio</span></div>
+      </div>
+      <div class="skill-cell">
+        <h4>Google Cloud Platform</h4>
+        <div class="chip-row"><span class="chip">BigQuery</span><span class="chip">Cloud Storage</span><span class="chip">Cloud Functions</span><span class="chip">Cloud Scheduler</span><span class="chip">Vertex AI</span></div>
+      </div>
+      <div class="skill-cell">
+        <h4>Big Data</h4>
+        <div class="chip-row"><span class="chip">Hadoop</span><span class="chip">Spark</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">05</span><h2>Projets</h2></div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <h3>Reporting financier multi-filiales</h3>
+        <span class="badge">BigQuery · Looker Studio</span>
+      </div>
+      <p class="proj-label">Problème</p>
+      <p class="desc">
+        Les équipes finance O2C suivaient les comptes PNL, Bilan et Comptes courants de plusieurs
+        filiales à partir d'exports SAP traités à la main — un processus lent, source d'erreurs, sans
+        contrôle d'accès selon le périmètre de chaque utilisateur, qui ralentissait chaque clôture mensuelle.
+      </p>
+      <p class="proj-label">Méthode</p>
+      <p class="desc">
+        Extraction des écritures comptables SAP vers <strong>BigQuery</strong>, procédures stockées pour
+        transformer et mapper les codes société vers les codes de reporting, vues sécurisées filtrées
+        par utilisateur (<code>USER_EMAIL()</code>), exécutions planifiées automatiquement sur
+        <strong> Google Cloud Platform</strong>, puis restitution dans des dashboards Looker Studio
+        interactifs.
+      </p>
+      <div class="proj-stats">
+        <div class="stat"><b>-40%</b><span>délais de clôture mensuelle</span></div>
+        <div class="stat"><b>0</b><span>intervention manuelle</span></div>
+      </div>
+      <div class="proj-note">Code source confidentiel (propriété intellectuelle) — disponible sur demande.</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <h3>Automatisation des fichiers Weekly</h3>
+        <span class="badge">Cloud Run · Cloud Scheduler</span>
+      </div>
+      <p class="proj-label">Problème</p>
+      <p class="desc">
+        Chaque semaine, les comptables téléchargeaient à la main des fichiers CSV de commandes reçus
+        par email, puis les triaient un par un en plusieurs catégories avant de reconstruire des
+        fichiers Excel — une tâche répétitive coûtant plusieurs heures par semaine et par personne.
+      </p>
+      <p class="proj-label">Méthode</p>
+      <p class="desc">
+        Job déployé sur <strong>Cloud Run</strong> et déclenché automatiquement chaque semaine via
+        <strong> Cloud Scheduler</strong>. Le script interroge l'<strong>API Gmail</strong> pour détecter
+        les nouveaux CSV, compare avec un fichier d'état stocké sur <strong>Drive (API Drive)</strong>
+        pour éviter les doublons, normalise et nettoie les données, classe les commandes par catégorie
+        selon des règles métier, génère les fichiers Excel correspondants, les dépose sur Drive
+        organisés par semaine, puis met à jour l'état. Les identifiants d'accès aux API Google sont
+        gérés de façon sécurisée via <strong>Secret Manager</strong>, avec un fichier de logs pour
+        tracer chaque exécution.
+      </p>
+      <div class="proj-stats">
+        <div class="stat"><b>4h</b><span>gagnées / semaine / comptable</span></div>
+        <div class="stat"><b>5</b><span>catégories classées auto</span></div>
+      </div>
+      <div class="proj-note">Code source confidentiel (propriété intellectuelle) — disponible sur demande.</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <h3>Bana en Avant — Site vitrine associatif</h3>
+        <span class="badge">React · JAMstack</span>
+      </div>
+      <p class="proj-label">Problème</p>
+      <p class="desc">
+        Bana en Avant, association loi 1901 active depuis 12 ans (14 actions terrain au Cameroun et en
+        Europe — éducation, santé, agriculture), n'avait aucune présence numérique : ses actions
+        n'existaient que sur des plateformes tierces, sans moyen de collecter des dons en ligne ni de
+        vitrine crédible pour ses démarches de partenariat et de subvention.
+      </p>
+      <p class="proj-label">Méthode</p>
+      <p class="desc">
+        Site statique React/TypeScript + Vite + Tailwind, sans backend ni base de données — une
+        architecture JAMstack volontairement simple pour rester maintenable par l'association une fois
+        livrée. Navigation gérée par un état interne plutôt qu'un routeur (pas de routes profondes
+        nécessaires), 14 pages d'action construites sur un layout commun réutilisable, animations au
+        scroll via <code>IntersectionObserver</code>, bouton de don intégré (PayPal Hosted Button),
+        déploiement continu sur Vercel depuis un dépôt dédié à l'association, et
+        référencement (balises Open Graph, Google Search Console).
+      </p>
+      <div class="proj-stats">
+        <div class="stat"><b>14</b><span>pages d'action documentées</span></div>
+        <div class="stat"><b>0</b><span>backend à maintenir</span></div>
+      </div>
+      <div class="proj-links">
+        <a href="https://banaenavant.com" target="_blank">Voir le site →</a>
+      </div>
+      <div class="proj-note">Code source confidentiel (propriété intellectuelle) — disponible sur demande.</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <h3>Analyse de l'ancienneté et de l'intégrité des créances clients</h3>
+        <span class="badge">BigQuery · SAP / Chorus</span>
+      </div>
+      <p class="proj-label">Problème</p>
+      <p class="desc">
+        Le suivi des créances clients nécessitait de croiser manuellement les factures issues de SAP
+        avec les données du portail Chorus pour vérifier leur ancienneté, leur statut de règlement et
+        la cohérence des montants entre les deux systèmes — un travail volumineux, source d'erreurs,
+        sans vision consolidée pour les équipes comptables.
+      </p>
+      <p class="proj-label">Méthode</p>
+      <p class="desc">
+        Requête <strong>BigQuery</strong> croisant les dernières données disponibles pour chaque facture
+        entre SAP et Chorus, calcul dynamique de l'ancienneté des créances classée par tranches,
+        détection des écarts de montants entre les deux systèmes, puis qualification de chaque facture
+        selon son statut de paiement, son intégrité et sa présence dans Chorus — le tout orchestré et
+        restitué dans des dashboards Looker Studio sur <strong>Google Cloud Platform</strong>.
+      </p>
+      <div class="proj-stats">
+        <div class="stat"><b>SAP ↔ Chorus</b><span>croisement automatique</span></div>
+        <div class="stat"><b>0</b><span>croisement manuel restant</span></div>
+      </div>
+      <div class="proj-note">Code source confidentiel (propriété intellectuelle) — disponible sur demande.</div>
+    </div>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Discutons de votre projet</h2>
+        <p>Ouvert aux opportunités en Data Science / Data Analyse — CDI ou missions.</p>
+      </div>
+      <div class="contact-list">
+        <a href="mailto:gaetan.djambissie@gmail.com"><span class="k">EMAIL</span>gaetan.djambissie@gmail.com</a>
+        <a href="https://www.linkedin.com/in/gaetan-djambissie-nana/" target="_blank"><span class="k">LINKEDIN</span>gaetan-djambissie-nana</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><p>© 2026 Gaetan Djambissie</p></div></footer>
+
+</body>
+</html>
